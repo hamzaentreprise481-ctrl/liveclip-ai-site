@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LiveClip AI — Assistant de production pour créateurs</title>
+  <meta name="description" content="LiveClip AI aide les créateurs à préparer, contrôler et publier des clips courts via des outils locaux et les API officielles des plateformes.">
+  <link rel="icon" href="assets/icon-512.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="wrap brand">
+      <img src="assets/icon-512.png" width="40" height="40" alt="LiveClip AI">
+      <div>
+        <h1>LiveClip AI</h1>
+        <p class="lead" style="margin:0;font-size:0.9rem">Orchestration locale · API officielles · Aucun engagement artificiel</p>
+      </div>
+    </div>
+    <div class="wrap">
+      <nav aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="conditions.html">Conditions d'utilisation</a>
+        <a href="confidentialite.html">Politique de confidentialité</a>
+        <a href="oauth/callback/tiktok/">Connexion TikTok (OAuth)</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="wrap hero">
+      <h2>Production de clips courts, sous votre contrôle</h2>
+      <p class="lead">
+        LiveClip AI est un ensemble d'outils d'orchestration locaux (projet AI-HQ) qui aide les équipes et créateurs
+        à préparer des clips, appliquer des contrôles qualité, planifier la publication et s'interfacer avec
+        <strong>TikTok</strong>, Instagram et d'autres plateformes via leurs <strong>API officielles</strong> uniquement.
+      </p>
+      <div class="grid cols2">
+        <div class="card">
+          <h3>Ce que nous faisons</h3>
+          <ul class="compact">
+            <li>Préparation et découpe de séquences vidéo</li>
+            <li>Contrôle qualité avant publication (règles internes)</li>
+            <li>Connexion OAuth pour identification du compte créateur</li>
+            <li>Export de packs pour publication validée par l'humain</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Ce que nous ne faisons pas</h3>
+          <ul class="compact">
+            <li>Pas de bots d'engagement, faux vues ou spam</li>
+            <li>Pas de contournement des quotas ou règles TikTok</li>
+            <li>Pas de vente de données personnelles</li>
+            <li>Pas de publication automatique sans validation explicite</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Intégration TikTok for Developers</h3>
+        <p>
+          L'application <strong>APEX LiveClip AI</strong> utilise Login Kit et les scopes autorisés par TikTok
+          (par ex. <code>user.info.basic</code>, <code>video.upload</code> lorsque approuvés) pour relier votre compte créateur
+          à votre environnement local. L'échange OAuth est terminé sur une URL HTTPS publique (cette page),
+          puis le jeton est enregistré <strong>hors dépôt</strong> sur la machine de l'utilisateur autorisé.
+        </p>
+        <p>
+          Les documents juridiques complets seront publiés après validation. Les liens ci-dessous décrivent le service de façon factuelle aujourd'hui.
+        </p>
+      </div>
+      <p style="margin-top:1.5rem">
+        <a class="btn" href="conditions.html">Conditions d'utilisation</a>
+        &nbsp;
+        <a class="btn" href="confidentialite.html" style="background:var(--surface);color:var(--text);border:1px solid var(--border)">Politique de confidentialité</a>
+      </p>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <p>© <span id="y"></span> LiveClip AI — Projet AI-HQ. Pages légales accessibles sans menu caché.</p>
+      <p><a href="conditions.html">Conditions</a> · <a href="confidentialite.html">Confidentialité</a></p>
+    </div>
+  </footer>
+  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>

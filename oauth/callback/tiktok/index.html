@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Cache-Control" content="no-store">
+  <title>Connexion TikTok — LiveClip AI</title>
+  <link rel="stylesheet" href="../../../styles.css">
+  <style>
+    pre { overflow: auto; background: #1e2633; padding: 1rem; border-radius: 8px; font-size: 0.82rem; word-break: break-all; }
+    .warn { color: #fbbf24; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <main class="wrap" style="padding: 2rem 1.5rem">
+    <h1>Finalisation OAuth TikTok</h1>
+    <p id="status" class="lead">Traitement local du retour d'autorisation…</p>
+    <div id="panel" class="card" hidden>
+      <h3>Sur votre poste AI-HQ uniquement</h3>
+      <p>
+        Ce site <strong>ne collecte ni n'envoie</strong> le code à un serveur. Les jetons restent dans
+        <code>APEX_SECRETS</code> sur votre machine.
+      </p>
+      <p class="warn">
+        Ne partagez pas cette page. Le code est à usage unique et le <code>state</code> expire après 10 minutes
+        côté orchestrateur local.
+      </p>
+      <p>
+        <button type="button" class="btn" id="reveal">Afficher la commande (une fois)</button>
+        <button type="button" class="btn" id="copy" hidden style="margin-left: 0.5rem; background: var(--surface); color: var(--text); border: 1px solid var(--border)">Copier</button>
+      </p>
+      <pre id="cmd" hidden></pre>
+      <p id="done" class="oauth-ok" hidden>Commande copiée. Fermez cet onglet et exécutez-la sur le poste autorisé.</p>
+    </div>
+    <p><a href="../../../index.html">Retour accueil</a></p>
+  </main>
+  <script>
+    (function () {
+      var q = new URLSearchParams(location.search);
+      var err = q.get("error") || q.get("error_description");
+      var code = q.get("code");
+      var state = q.get("state");
+      var st = document.getElementById("status");
+      var panel = document.getElementById("panel");
+      var cmdEl = document.getElementById("cmd");
+      var fullCmd = "";
+
+      if (history.replaceState) {
+        history.replaceState(null, document.title, location.pathname);
+      }
+
+      if (err) {
+        st.innerHTML = '<span class="oauth-err">Connexion interrompue.</span>';
+        return;
+      }
+      if (!code || !state) {
+        st.textContent = "Aucun retour OAuth. Lancez la connexion depuis LiveClip AI sur votre poste local.";
+        return;
+      }
+      st.textContent = "Autorisation reçue. Cliquez ci-dessous — une seule fois sur un poste de confiance.";
+      panel.hidden = false;
+      document.getElementById("reveal").addEventListener("click", function () {
+        fullCmd =
+          "cd ~/Desktop/AI-HQ && python3 Orchestrateur/social_oauth_cli.py tiktok-fin --code '" +
+          code.replace(/'/g, "'\\''") +
+          "' --state '" +
+          state.replace(/'/g, "'\\''") +
+          "'";
+        cmdEl.textContent = fullCmd;
+        cmdEl.hidden = false;
+        document.getElementById("copy").hidden = false;
+        code = state = null;
+      });
+      document.getElementById("copy").addEventListener("click", function () {
+        if (!fullCmd) return;
+        navigator.clipboard.writeText(fullCmd).then(function () {
+          document.getElementById("done").hidden = false;
+          cmdEl.textContent = "[commande copiée — contenu retiré de l'écran]";
+          fullCmd = "";
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
